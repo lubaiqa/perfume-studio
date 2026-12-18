@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfume Studio</title>
+  </head>
+  <body>
+    <header id="top">
+      <h1>Perfume Studio</h1>
+      <span>Design your own bottle</span>
+    </header>
+    <main id="layout">
+      <section id="stage">
+        <div id="app"><div id="hint"></div></div>
+        <div id="camera-bar">
+          <button class="camera-btn active" data-view="front">Front</button>
+          <button class="camera-btn" data-view="top">Top</button>
+          <button class="camera-btn" data-view="close">Close-up</button>
+        </div>
+      </section>
+      <aside id="panel">
+        <div class="group">
+          <h2>Liquid color</h2>
+          <div class="swatches">
+            <button
+              class="swatch active"
+              data-color="#d4537e"
+              style="background: #d4537e"
+              aria-label="Pink"
+            ></button>
+            <button
+              class="swatch"
+              data-color="#378add"
+              style="background: #378add"
+              aria-label="Blue"
+            ></button>
+            <button
+              class="swatch"
+              data-color="#7f77dd"
+              style="background: #7f77dd"
+              aria-label="Purple"
+            ></button>
+          </div>
+        </div>
+        <div class="group">
+          <h2>Cap style</h2>
+          <div class="options">
+            <button class="opt cap-option active" data-color="#d4af37">
+              Gold
+            </button>
+            <button class="opt cap-option" data-color="#c0c0c0">Silver</button>
+            <button class="opt cap-option" data-color="#1a1a1a">Black</button>
+          </div>
+        </div>
+        <div class="group">
+          <h2>Bottle shape</h2>
+          <div class="options">
+            <button class="opt shape-option active" data-shape="round">
+              Round
+            </button>
+            <button class="opt shape-option" data-shape="square">Square</button>
+          </div>
+        </div>
+        <div class="group">
+          <h2>Rotate <span id="rotate-value">0°</span></h2>
+          <input type="range" id="rotate" min="0" max="360" value="0" />
+        </div>
+        <div class="group">
+          <h2>Size <span id="size-value">100%</span></h2>
+          <input type="range" id="size" min="60" max="160" value="100" />
+        </div>
+        <div class="group">
+          <h2>Move <span id="move-value">0</span></h2>
+          <input type="range" id="move" min="-200" max="200" value="0" />
+        </div>
+        <button class="reset" id="reset-btn">Reset</button>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
