@@ -1,7 +1,9 @@
+/* Include padding and border inside the size of every element */
 * {
   box-sizing: border-box;
 }
 
+/* Page layout: full screen, header on top, content below */
 body {
   margin: 0;
   height: 100vh;
@@ -13,6 +15,7 @@ body {
   overflow: hidden;
 }
 
+/* Header bar at the top */
 #top {
   height: 52px;
   padding: 0 24px;
@@ -23,23 +26,27 @@ body {
   color: #ffffff;
 }
 
+/* App title */
 #top h1 {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
 }
 
+/* Small tagline on the right of the header */
 #top span {
   font-size: 14px;
   color: #f4c0d1;
 }
 
+/* Main area: 3D stage on the left, control panel on the right */
 #layout {
   flex: 1;
   display: flex;
   min-height: 0;
 }
 
+/* Left side: holds the 3D area and the camera buttons */
 #stage {
   flex: 1;
   min-width: 0;
@@ -49,6 +56,7 @@ body {
   padding: 14px;
 }
 
+/* The 3D area where the bottle is drawn */
 #app {
   position: relative;
   flex: 1;
@@ -57,10 +65,12 @@ body {
   overflow: hidden;
 }
 
+/* Remove the small gap under the canvas */
 #app canvas {
   display: block;
 }
 
+/* Small label shown on hover ("Cap" or "Liquid") */
 #hint {
   position: absolute;
   top: 12px;
@@ -73,15 +83,18 @@ body {
   pointer-events: none;
 }
 
+/* Hide the label when it has no text */
 #hint:empty {
   display: none;
 }
 
+/* Row of camera buttons below the 3D area */
 #camera-bar {
   display: flex;
   gap: 12px;
 }
 
+/* Right side control panel */
 #panel {
   width: 280px;
   padding: 14px 18px;
@@ -89,10 +102,12 @@ body {
   overflow-y: auto;
 }
 
+/* Each group of controls (color, cap, shape, sliders) */
 .group {
   margin-bottom: 14px;
 }
 
+/* Group heading with the value on the right side */
 .group h2 {
   display: flex;
   justify-content: space-between;
@@ -102,17 +117,20 @@ body {
   color: #2c2c2c;
 }
 
+/* Current slider value (like 90° or 100%) */
 .group h2 span {
   font-weight: 400;
   color: #72243e;
 }
 
+/* Row of liquid color circles */
 .swatches {
   display: flex;
   gap: 14px;
   padding: 4px;
 }
 
+/* A single color circle */
 .swatch {
   width: 36px;
   height: 36px;
@@ -121,16 +139,19 @@ body {
   cursor: pointer;
 }
 
+/* Selected color circle gets a dark ring */
 .swatch.active {
   outline: 3px solid #2c2c2c;
   outline-offset: 3px;
 }
 
+/* Row of option buttons (cap style and bottle shape) */
 .options {
   display: flex;
   gap: 8px;
 }
 
+/* Shared style for option buttons and camera buttons */
 .opt,
 .camera-btn {
   height: 40px;
@@ -146,22 +167,26 @@ body {
     color 0.2s;
 }
 
+/* Buttons share the row space equally */
 .opt,
 .camera-btn {
   flex: 1;
 }
 
+/* Darker pink when the mouse is over a button */
 .opt:hover,
 .camera-btn:hover {
   background: #ed93b1;
 }
 
+/* Selected button: dark maroon with white text */
 .opt.active,
 .camera-btn.active {
   background: #72243e;
   color: #ffffff;
 }
 
+/* Sliders: full width with the theme color */
 input[type="range"] {
   width: 100%;
   height: 24px;
@@ -170,6 +195,7 @@ input[type="range"] {
   cursor: pointer;
 }
 
+/* Reset button with an outline style */
 .reset {
   width: 100%;
   height: 40px;
@@ -182,10 +208,12 @@ input[type="range"] {
   cursor: pointer;
 }
 
+/* Light pink background when the mouse is over Reset */
 .reset:hover {
   background: #f4c0d1;
 }
 
+/* Clear blue outline for keyboard users (accessibility) */
 button:focus-visible {
   outline: 3px solid #378add;
   outline-offset: 2px;
